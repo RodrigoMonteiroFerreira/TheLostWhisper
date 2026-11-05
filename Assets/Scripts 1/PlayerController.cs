@@ -28,6 +28,24 @@ public class PlayerController : MonoBehaviour
     [Header("Movimento")]
     [SerializeField] private float moveSpeed = 5f;
 
+    [Header("Animação - apenas Top Down")]
+    [SerializeField] private float animationSpeed = 0.15f;
+
+    [Header("Sprites parados")]
+    [SerializeField] private Sprite idleDown;
+    [SerializeField] private Sprite idleUp;
+    [SerializeField] private Sprite idleLeft;
+    [SerializeField] private Sprite idleRight;
+
+    [Header("Animação - andar para baixo")]
+    [SerializeField] private Sprite[] walkDown;
+    [Header("Animação - andar para cima")]
+    [SerializeField] private Sprite[] walkUp;
+    [Header("Animação - andar para a esquerda")]
+    [SerializeField] private Sprite[] walkLeft;
+    [Header("Animação - andar para a direita")]
+    [SerializeField] private Sprite[] walkRight;
+
     [Header("Salto - só vista lateral (com Gravity Scale 3: sobe ~2.9 blocos e atravessa ~4 de largura)")]
     [SerializeField] private float jumpForce = 13f;
     [Tooltip("Ao largar o botão cedo, o salto fica mais curto.")]
@@ -101,11 +119,18 @@ public class PlayerController : MonoBehaviour
     private RectTransform heartsRect;
     private float lastDamageTime = -999f;
 
+    // Estado da animação top-down
+    private Vector2 lastMoveDirection = Vector2.down;
+    private Sprite[] currentWalkSprites;
+    private int currentWalkFrame;
+    private float walkAnimationTimer;
+    private bool wasMoving;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
-        anim = GetComponent<Animator>();
+        anim = topDownMode ? null : GetComponent<Animator>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         rb.gravityScale = topDownMode ? 0f : sideViewGravityScale;
         Current = maxHealth;
@@ -128,6 +153,9 @@ public class PlayerController : MonoBehaviour
         bool active = !IsDead && CanMove;
         inputX = active ? Input.GetAxisRaw("Horizontal") : 0f; // A/D ou setas
         inputY = (active && topDownMode) ? Input.GetAxisRaw("Vertical") : 0f; // W/S ou setas (só top view)
+
+        if (topDownMode)
+            UpdateTopDownAnimation();
 
         if (inputX > 0.01f) SetFacing(1);
         else if (inputX < -0.01f) SetFacing(-1);
@@ -426,11 +454,90 @@ public class PlayerController : MonoBehaviour
 
     private void SetFacing(int dir)
     {
-        if (dir == FacingDirection) return;
+        // Os sprites de esquerda e direita já são imagens próprias.
+        // Por isso, não precisamos de inverter a escala do personagem.
         FacingDirection = dir;
-        Vector3 s = transform.localScale;
-        s.x = Mathf.Abs(s.x) * dir;
-        transform.localScale = s;
+    }
+
+    // =====================================================================
+    //  ANIMAÇÃO TOP-DOWN
+    // =====================================================================
+
+    private void UpdateTopDownAnimation()
+    {
+        if (spriteRenderer == null) return;
+
+        Vector2 direction = new Vector2(inputX, inputY);
+        bool isMoving = direction.sqrMagnitude > 0.01f;
+
+        if (!isMoving)
+        {
+            if (wasMoving || spriteRenderer.sprite == null)
+                SetIdleSprite();
+
+            currentWalkFrame = 0;
+            walkAnimationTimer = 0f;
+            wasMoving = false;
+            return;
+        }
+
+        // Escolhe a direção dominante para evitar misturar animações na diagonal.
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+            lastMoveDirection = direction.x > 0f ? Vector2.right : Vector2.left;
+        else
+            lastMoveDirection = direction.y > 0f ? Vector2.up : Vector2.down;
+
+        SelectWalkAnimation();
+
+        if (currentWalkSprites == null || currentWalkSprites.Length == 0)
+        {
+            wasMoving = true;
+            return;
+        }
+
+        if (!wasMoving)
+        {
+            currentWalkFrame = 0;
+            walkAnimationTimer = 0f;
+            spriteRenderer.sprite = currentWalkSprites[0];
+        }
+        else
+        {
+            walkAnimationTimer += Time.deltaTime;
+
+            if (walkAnimationTimer >= Mathf.Max(0.01f, animationSpeed))
+            {
+                walkAnimationTimer = 0f;
+                currentWalkFrame = (currentWalkFrame + 1) % currentWalkSprites.Length;
+                spriteRenderer.sprite = currentWalkSprites[currentWalkFrame];
+            }
+        }
+
+        wasMoving = true;
+    }
+
+    private void SelectWalkAnimation()
+    {
+        if (lastMoveDirection == Vector2.up)
+            currentWalkSprites = walkUp;
+        else if (lastMoveDirection == Vector2.down)
+            currentWalkSprites = walkDown;
+        else if (lastMoveDirection == Vector2.left)
+            currentWalkSprites = walkLeft;
+        else
+            currentWalkSprites = walkRight;
+    }
+
+    private void SetIdleSprite()
+    {
+        if (lastMoveDirection == Vector2.up && idleUp != null)
+            spriteRenderer.sprite = idleUp;
+        else if (lastMoveDirection == Vector2.down && idleDown != null)
+            spriteRenderer.sprite = idleDown;
+        else if (lastMoveDirection == Vector2.left && idleLeft != null)
+            spriteRenderer.sprite = idleLeft;
+        else if (lastMoveDirection == Vector2.right && idleRight != null)
+            spriteRenderer.sprite = idleRight;
     }
 
     private float GetVelocityY()

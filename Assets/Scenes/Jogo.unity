@@ -773,6 +773,19 @@ MonoBehaviour:
   topDownMode: 1
   sideViewGravityScale: 3
   moveSpeed: 5
+  animationSpeed: 0.15
+  idleDown: {fileID: 0}
+  idleUp: {fileID: 0}
+  idleLeft: {fileID: 0}
+  idleRight: {fileID: 0}
+  walkDown:
+  - {fileID: 8641712657653051278, guid: 8349faed1c8636c4dbcf277895d3556a, type: 3}
+  - {fileID: 6213319753234947670, guid: 8349faed1c8636c4dbcf277895d3556a, type: 3}
+  - {fileID: 180254097556476881, guid: 8349faed1c8636c4dbcf277895d3556a, type: 3}
+  - {fileID: 925208933217051431, guid: 8349faed1c8636c4dbcf277895d3556a, type: 3}
+  walkUp: []
+  walkLeft: []
+  walkRight: []
   jumpForce: 13
   jumpCutMultiplier: 0.5
   coyoteTime: 0.1
@@ -845,8 +858,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2099980149}
-  - component: {fileID: 2099980152}
   - component: {fileID: 2099980151}
+  - component: {fileID: 2099980150}
   m_Layer: 3
   m_Name: Capsule
   m_TagString: Untagged
@@ -869,7 +882,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1686273936}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &2099980151
+--- !u!23 &2099980150
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -894,7 +907,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9452ae1262a74094f8a68013fbcd1834, type: 2}
+  - {fileID: 2100000, guid: 76fbe51ba32edc3498343f887e2aebcf, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -918,7 +932,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &2099980152
+--- !u!33 &2099980151
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
