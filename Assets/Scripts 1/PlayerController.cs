@@ -10,7 +10,8 @@ using System.Collections.Generic;
 /// Requer Rigidbody2D (Freeze Rotation Z) e um Collider2D.
 /// A vida e os corações no ecrã estão incluídos neste script (não precisa de Health.cs).
 /// Salto com "coyote time" (saltar logo depois de sair do bordo) e buffer (carregar um pouco antes de aterrar).
-/// Os sprites e animações do top view são tratados pelo TopDownSpriteAnimator.
+/// Os sprites e animações do top view são tratados neste próprio script (listas de sprites no Inspector).
+/// Não é preciso Animator no top view: se existir um, o script desativa-o para não sobrepor os sprites.
 ///
 /// CORAÇÕES: o script cria o Canvas e os corações sozinho. As imagens são lidas da pasta
 /// Assets/Resources com os nomes: heart_full, heart_half, heart_empty
@@ -132,6 +133,13 @@ public class PlayerController : MonoBehaviour
         col = GetComponent<Collider2D>();
         anim = topDownMode ? null : GetComponent<Animator>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        // Um Animator ativo sobrepõe o sprite em cada frame e a animação por sprites nunca aparece.
+        if (topDownMode)
+        {
+            foreach (Animator a in GetComponentsInChildren<Animator>())
+                a.enabled = false;
+        }
         rb.gravityScale = topDownMode ? 0f : sideViewGravityScale;
         Current = maxHealth;
     }
@@ -140,6 +148,47 @@ public class PlayerController : MonoBehaviour
     {
         BuildHeartsUI();
         RefreshHearts();
+
+        if (topDownMode)
+        {
+            ValidateTopDownSprites();
+            if (spriteRenderer != null) SetIdleSprite();
+        }
+    }
+
+    // Avisa na Consola se faltar alguma coisa nos sprites (em vez de falhar em silêncio).
+    private void ValidateTopDownSprites()
+    {
+        if (spriteRenderer == null)
+        {
+            Debug.LogWarning("[PlayerController] Não encontrei nenhum SpriteRenderer no Player (nem nos filhos).", this);
+            return;
+        }
+
+        CheckWalkArray(walkDown, "Walk Down");
+        CheckWalkArray(walkUp, "Walk Up");
+        CheckWalkArray(walkLeft, "Walk Left");
+        CheckWalkArray(walkRight, "Walk Right");
+
+        if (idleDown == null || idleUp == null || idleLeft == null || idleRight == null)
+            Debug.LogWarning("[PlayerController] Faltam sprites parados (Idle Down/Up/Left/Right) no Inspector.", this);
+    }
+
+    private void CheckWalkArray(Sprite[] frames, string label)
+    {
+        if (frames == null || frames.Length == 0)
+        {
+            Debug.LogWarning("[PlayerController] A lista '" + label + "' está vazia: arrasta os frames para o Inspector.", this);
+            return;
+        }
+        foreach (Sprite f in frames)
+        {
+            if (f == null)
+            {
+                Debug.LogWarning("[PlayerController] A lista '" + label + "' tem um elemento vazio (None).", this);
+                return;
+            }
+        }
     }
 
     private void Update()
@@ -494,6 +543,9 @@ public class PlayerController : MonoBehaviour
             wasMoving = true;
             return;
         }
+
+        // Se a lista mudou e é mais curta, evita sair do limite
+        if (currentWalkFrame >= currentWalkSprites.Length) currentWalkFrame = 0;
 
         if (!wasMoving)
         {
