@@ -1,0 +1,16 @@
+.configura-es-run-from-your-doom-1920-1080 {
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .configura-es-run-from-your-doom-1920-1080 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
