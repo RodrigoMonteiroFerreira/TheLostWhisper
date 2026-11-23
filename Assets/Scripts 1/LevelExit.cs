@@ -18,6 +18,14 @@ public class LevelExit : MonoBehaviour
             Debug.Log("Ainda faltam vozes para abrir a saída.");
             return;
         }
-        SceneManager.LoadScene(nextScene);
+        // Sem nome (ou cena inexistente) -> nível seguinte nas Build Settings; no último volta ao menu.
+        if (!string.IsNullOrEmpty(nextScene) && Application.CanStreamedLevelBeLoaded(nextScene))
+        {
+            SceneLoader.Load(nextScene); // o progresso é guardado pelo SceneLoader ao entrar no nível
+        }
+        else
+        {
+            SceneLoader.LoadNextLevel();
+        }
     }
 }

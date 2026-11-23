@@ -123,7 +123,7 @@ TextureImporter:
         width: 19
         height: 62
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -136,11 +136,143 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Skeleton_Head
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 51
+        width: 9
+        height: 11
+      alignment: 9
+      pivot: {x: 0.39, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed7d0d90d7bbd549a6be158c281a028
+      internalID: 594313263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_Torso
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 23
+        width: 8
+        height: 28
+      alignment: 9
+      pivot: {x: 0.56, y: 0.09}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c00219f9ee30c364ba40d06d9a1f0404
+      internalID: -707732796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_ArmFront
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 23
+        width: 4
+        height: 27
+      alignment: 9
+      pivot: {x: 0.63, y: 0.94}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d6aa66641c84084ab27f2ddc9a2ca8a
+      internalID: 1826934883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_ArmBack
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 25
+        width: 5
+        height: 26
+      alignment: 9
+      pivot: {x: 0.3, y: 0.94}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c06849fbb996c8141a455aea8b969f8f
+      internalID: -1213987446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_LegFront
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 2
+        width: 7
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40c6f867e3bb8ed40bd1d9f6b35f6224
+      internalID: 601937841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_LegBack
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 5
+        width: 8
+        height: 18
+      alignment: 9
+      pivot: {x: 0.31, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a39a701e1f71fb44094fe0ad1f702d59
+      internalID: 1199671738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ac9a6b2c1f98376438c4ba0fb12a94ba
     internalID: 0
     vertices: []
     indices: 
@@ -151,6 +283,12 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Skeleton-64x64px_0: 5004750035638632644
+      Skeleton_ArmBack: -1213987446
+      Skeleton_ArmFront: 1826934883
+      Skeleton_Head: 594313263
+      Skeleton_LegBack: 1199671738
+      Skeleton_LegFront: 601937841
+      Skeleton_Torso: -707732796
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

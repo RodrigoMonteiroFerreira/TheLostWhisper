@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d6579a164e3e814b858e6dd3b7731be, type: 3}
+  m_Name: PlayerAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationSet
+  idle:
+    torso: 0
+    head: 0
+    armFront: 0
+    armBack: 0
+    legFront: 0
+    legBack: 0
+  breatheAmount: 4
+  breatheSpeed: 2
+  legSwing: 38
+  armSwing: 32
+  headBob: 4
+  runLean: 10
+  bobHeight: 0.07
+  stepRate: 0.55
+  runSquash: 0.04
+  jumpRise:
+    torso: 0
+    head: 0
+    armFront: 150
+    armBack: 120
+    legFront: 50
+    legBack: -25
+  airStretch: 0.012
+  airTilt: 6
+  fall:
+    torso: 0
+    head: 0
+    armFront: 75
+    armBack: 55
+    legFront: 22
+    legBack: -12
+  flailAmount: 10
+  flailSpeed: 22
+  landSquash: 0.22
+  landTime: 0.12
+  slide:
+    torso: 0
+    head: -25
+    armFront: 150
+    armBack: 130
+    legFront: 12
+    legBack: -6
+  slideBodyAngle: 72
+  slideDrop: 0.62
+  vault:
+    torso: 0
+    head: 0
+    armFront: 80
+    armBack: 70
+    legFront: 70
+    legBack: 50
+  vaultBodyAngle: -35
+  climbArmBase: 150
+  climbArmAmount: 30
+  climbLegAmount: 35
+  climbCycles: 3
+  climbBodyAngle: -12
+  swing:
+    torso: 0
+    head: -10
+    armFront: 180
+    armBack: 170
+    legFront: 15
+    legBack: -10
+  swingLegTrail: 2.5
+  swingTrailMax: 40
+  dead:
+    torso: 0
+    head: 0
+    armFront: 100
+    armBack: 80
+    legFront: 20
+    legBack: 5
+  deadBodyAngle: 85
+  deadDrop: 0.7
+  limbSmoothing: 25
+  bodySmoothing: 20
+  bodyRotationSmoothing: 16

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebcdc261c33c834f82be753162c95c5, type: 3}
+  m_Name: SpeedTiers
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedTierSet
+  tiers:
+  - name: JOG
+    maxSpeed: 8
+    acceleration: 45
+    timeToNextTier: 1
+    color: {r: 0.9, g: 0.86, b: 0.76, a: 1}
+  - name: RUN
+    maxSpeed: 10
+    acceleration: 35
+    timeToNextTier: 1.4
+    color: {r: 0.6, g: 0.95, b: 0.7, a: 1}
+  - name: SPRINT
+    maxSpeed: 12
+    acceleration: 28
+    timeToNextTier: 1.8
+    color: {r: 0.49, g: 1, b: 0.7, a: 1}
+  - name: DOOM RUN
+    maxSpeed: 14.5
+    acceleration: 22
+    timeToNextTier: 0
+    color: {r: 0.95, g: 0.35, b: 0.3, a: 1}
+  buildThreshold: 0.92
+  buildDecay: 1
+  loseTierBelowSpeed: 3
+  loseTierGrace: 0.2
+  tiersLostOnHit: 1
+  trailFromTier: 2

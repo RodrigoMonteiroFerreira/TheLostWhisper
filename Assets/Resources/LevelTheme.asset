@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0543dae61b6054a9bdfd9d2954712e, type: 3}
+  m_Name: LevelTheme
+  m_EditorClassIdentifier: Assembly-CSharp::LevelTheme
+  slots:
+  - slot: 0
+    sprite: {fileID: 21300000, guid: e275624e04a46ad43b8c10251af147ce, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 1
+    sprite: {fileID: 21300000, guid: 68fdccbc9b79a3d428a998657a8c594a, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 2
+    sprite: {fileID: 21300000, guid: 66426c27141a3444d99d94454c1edbab, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 3
+    sprite: {fileID: 21300000, guid: a221c8672d30de745b43f99f8183a32b, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 4
+    sprite: {fileID: 21300000, guid: c31d51485ac527b498ce72a5822fef82, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 5
+    sprite: {fileID: 21300000, guid: 570288ad06c11fb4da05214bc2ef910c, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 0
+  - slot: 6
+    sprite: {fileID: 21300000, guid: 4cdc050cbddc7b94cacf39cb928a5e0e, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 1
+  - slot: 7
+    sprite: {fileID: 21300000, guid: e195826496a67b443913bbab420f8e3d, type: 3}
+    color: {r: 0.49, g: 1, b: 0.7, a: 0.35}
+    drawMode: 0
+  - slot: 8
+    sprite: {fileID: 21300000, guid: eca2ccd141c58054f8706a398f0fd00c, type: 3}
+    color: {r: 0.93333334, g: 0.9098039, b: 0.78431374, a: 1}
+    drawMode: 0
+  - slot: 9
+    sprite: {fileID: 21300000, guid: e195826496a67b443913bbab420f8e3d, type: 3}
+    color: {r: 0.85, g: 1, b: 0.85, a: 0.25}
+    drawMode: 0
+  - slot: 10
+    sprite: {fileID: 21300000, guid: 7a9e7fee463265249959b447e7e48aef, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 11
+    sprite: {fileID: 21300000, guid: 0c453e70b8938a74ab78b7177fbb4285, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    drawMode: 2
+  - slot: 12
+    sprite: {fileID: 21300000, guid: e195826496a67b443913bbab420f8e3d, type: 3}
+    color: {r: 0.62, g: 0.9, b: 0.75, a: 0.12}
+    drawMode: 2
+  - slot: 13
+    sprite: {fileID: 21300000, guid: ca73deef59d0496439e5d68e079cd2aa, type: 3}
+    color: {r: 0.04, g: 0.03, b: 0.06, a: 1}
+    drawMode: 0
+  - slot: 14
+    sprite: {fileID: 0}
+    color: {r: 0.49, g: 1, b: 0.7, a: 0.55}
+    drawMode: 0
+  - slot: 15
+    sprite: {fileID: 0}
+    color: {r: 0.101960786, g: 0.07058824, b: 0.15686275, a: 1}
+    drawMode: 0

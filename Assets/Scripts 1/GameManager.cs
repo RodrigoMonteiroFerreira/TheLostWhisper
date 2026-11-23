@@ -43,6 +43,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject mainMenuButton;
     [SerializeField] private GameObject quitButton;
 
+    [Header("Definições na pausa (opcional - o teu ecrã de Definições)")]
+    [Tooltip("Botão 'Definições' do menu de pausa (se existir no teu design).")]
+    [SerializeField] private GameObject settingsButton;
+    [Tooltip("O teu painel de Definições. O botão Voltar dele deve chamar GameManager.CloseSettings().")]
+    [SerializeField] private GameObject settingsPanel;
+    [Tooltip("Fundo escuro por trás do menu de pausa (opcional; aparece/desaparece com a pausa).")]
+    [SerializeField] private GameObject pauseOverlay;
+
     [Header("Animação do menu de pausa")]
     [Tooltip("Liga/desliga a animação (cai de cima com bounce e sai para baixo).")]
     [SerializeField] private bool animatePausePanel = true;
@@ -98,6 +106,9 @@ public class GameManager : MonoBehaviour
         WireButton(restartButton, Restart);
         WireButton(mainMenuButton, GoToMainMenu);
         WireButton(quitButton, QuitGame);
+        WireButton(settingsButton, OpenSettings);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (pauseOverlay != null) pauseOverlay.SetActive(false);
     }
 
     private void Start()
@@ -109,6 +120,19 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        // O fundo escuro da pausa acompanha o estado de pausa.
+        if (pauseOverlay != null && pauseOverlay.activeSelf != IsPaused) pauseOverlay.SetActive(IsPaused);
+
+        // Durante a transição de cena não se aceita input.
+        if (SceneLoader.IsLoading) return;
+
+        // ESC com as Definições abertas volta ao menu de pausa.
+        if (settingsPanel != null && settingsPanel.activeSelf && Input.GetKeyDown(pauseKey))
+        {
+            CloseSettings();
+            return;
+        }
+
         // R reinicia no ecrã de Game Over
         if (panelVisible && Input.GetKeyDown(KeyCode.R))
         {
@@ -210,11 +234,7 @@ public class GameManager : MonoBehaviour
         if (IgnoreRepeatedClick()) return;
         Debug.Log("[GameManager] Sair.");
         ResetTimeState();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        SceneLoader.Quit();
     }
 
     private void DoRestart()
@@ -230,8 +250,9 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        ResetTimeState();
-        SceneManager.LoadScene(index);
+        // O tempo fica parado durante o fade; o SceneLoader repõe-no ao carregar a cena.
+        IsPaused = false;
+        SceneLoader.Load(index);
     }
 
     private void DoGoToMainMenu()
@@ -246,8 +267,29 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        ResetTimeState();
-        SceneManager.LoadScene(mainMenuScene);
+        IsPaused = false;
+        SceneLoader.Load(mainMenuScene);
+    }
+
+    // =====================================================================
+    //  DEFINIÇÕES (a partir do menu de pausa)
+    // =====================================================================
+
+    public void OpenSettings()
+    {
+        if (settingsPanel == null)
+        {
+            Debug.LogWarning("[GameManager] 'Settings Panel' não está atribuído: ainda não existe ecrã de Definições na cena.", this);
+            return;
+        }
+        if (pausePanel != null && pausePanel != settingsPanel.transform.root.gameObject) pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (IsPaused && pausePanel != null) pausePanel.SetActive(true);
     }
 
     // =====================================================================
@@ -499,6 +541,7 @@ public class GameManager : MonoBehaviour
         else if (IsOver(restartButton)) Restart();
         else if (IsOver(mainMenuButton)) GoToMainMenu();
         else if (IsOver(quitButton)) QuitGame();
+        else if (IsOver(settingsButton)) OpenSettings();
     }
 
     // True se o rato estiver sobre o retângulo do elemento (funciona sem Graphic Raycaster).
