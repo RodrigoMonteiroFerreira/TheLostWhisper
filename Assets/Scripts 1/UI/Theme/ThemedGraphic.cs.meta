@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: af03afe66d731044a9765474ada37473
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - themeOverride: {fileID: 11400000, guid: f5685181c87efab4e9da2c2013b9ad4a, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
