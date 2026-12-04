@@ -19,7 +19,7 @@ public static class LevelThemeBuilder
     const string SpritesDir = "Assets/Level/Sprites";
     const string TiersPath = "Assets/Characters/SpeedTiers.asset";
     const float CeilingTop = 16f;
-    static readonly string[] LevelScenes = { "Assets/Scenes/Jogo.unity", "Assets/Scenes/Nivel 2.unity" };
+    static readonly string[] LevelScenes = { "Assets/Scenes/Jogo.unity", "Assets/Scenes/Nivel 2.unity", "Assets/Scenes/Nivel 3.unity" };
 
     [MenuItem("Tools/Run For Your Doom/Apply Level Theme")]
     public static void ApplyAll()

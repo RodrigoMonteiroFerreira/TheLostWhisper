@@ -516,6 +516,24 @@ public class PlayerController : MonoBehaviour
         if (fullJump) holdJumpExternally = true;
     }
 
+    /// <summary>
+    /// Impulso para cima vindo de fora (ex.: saltar em cima de um inimigo).
+    /// Não é cortado pelo salto variável e não conta como estar no chão.
+    /// </summary>
+    public void Bounce(float upVelocity)
+    {
+        if (IsDead || IsSwinging) return;
+        if (IsSliding) EndSlide();
+        SetVelocityY(upVelocity);
+        holdJumpExternally = true;
+        lastGroundedTime = -10f;
+        lastJumpPressedTime = -10f;
+        AnimTrigger("Jump");
+    }
+
+    /// <summary>Medidor de tiers de velocidade (pode ser null).</summary>
+    public SpeedTiers SpeedTiers => Tiers;
+
     /// <summary>Começa a deslizar (só no chão e a correr).</summary>
     public void RequestSlide()
     {

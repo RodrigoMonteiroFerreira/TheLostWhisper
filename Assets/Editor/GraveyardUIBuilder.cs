@@ -21,7 +21,7 @@ using UnityEngine.UI;
 public static class GraveyardUIBuilder
 {
     const string ScenesMenu = "Assets/Scenes/Main Menu.unity";
-    static readonly string[] LevelScenes = { "Assets/Scenes/Jogo.unity", "Assets/Scenes/Nivel 2.unity" };
+    static readonly string[] LevelScenes = { "Assets/Scenes/Jogo.unity", "Assets/Scenes/Nivel 2.unity", "Assets/Scenes/Nivel 3.unity" };
     const string ThemePath = "Assets/Resources/UITheme.asset";
 
     static UITheme theme;
@@ -263,11 +263,13 @@ public static class GraveyardUIBuilder
         Bone("Divider", select, new Vector2(0, 312), 520, 12);
         var lsm = select.gameObject.AddComponent<LevelSelectMenu>();
         var entries = new List<LevelSelectMenu.Entry>();
-        string[] numerals = { "I", "II" };
-        string[] names = { "RESTLESS GROUNDS", "THE DEEP CRYPT" };
+        string[] numerals = { "I", "II", "III" };
+        string[] names = { "RESTLESS GROUNDS", "THE DEEP CRYPT", "THE SHIFTING TOMBS" };
+        const float cardSpacing = 460f;
         for (int i = 0; i < LevelScenes.Length; i++)
         {
-            var card = LevelCard("Level" + (i + 1), select, new Vector2(i == 0 ? -260 : 260, -105), numerals[i], names[i], out GameObject locked);
+            float x = (i - (LevelScenes.Length - 1) / 2f) * cardSpacing;
+            var card = LevelCard("Level" + (i + 1), select, new Vector2(x, -105), numerals[i], names[i], out GameObject locked);
             entries.Add(new LevelSelectMenu.Entry
             {
                 sceneName = System.IO.Path.GetFileNameWithoutExtension(LevelScenes[i]),
