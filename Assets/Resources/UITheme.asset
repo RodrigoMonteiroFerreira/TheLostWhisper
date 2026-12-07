@@ -129,7 +129,7 @@ MonoBehaviour:
     imageType: 0
     preserveAspect: 0
   - slot: 23
-    sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+    sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     imageType: 0
     preserveAspect: 1
@@ -189,7 +189,7 @@ MonoBehaviour:
     imageType: 0
     preserveAspect: 0
   - slot: 35
-    sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+    sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     imageType: 0
     preserveAspect: 1
@@ -250,7 +250,7 @@ MonoBehaviour:
     preserveAspect: 0
   - slot: 47
     sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
-    color: {r: 1, g: 1, b: 1, a: 1}
+    color: {r: 0.007843138, g: 0.007843138, b: 0.007843138, a: 1}
     imageType: 0
     preserveAspect: 1
   - slot: 48
@@ -294,7 +294,7 @@ MonoBehaviour:
     imageType: 1
     preserveAspect: 0
   - slot: 56
-    sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+    sprite: {fileID: 21300000, guid: c31d51485ac527b498ce72a5822fef82, type: 3}
     color: {r: 1, g: 1, b: 1, a: 0.22}
     imageType: 0
     preserveAspect: 1
