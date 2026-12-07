@@ -1516,14 +1516,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.22}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.45490196}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+  m_Sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -5416,13 +5416,13 @@ MonoBehaviour:
   animationSet: {fileID: 11400000, guid: 93b5646da3d84434fb26a85d50883c53, type: 2}
   useAnimator: 0
   bodyAnimator: {fileID: 0}
-  visual: {fileID: 1435973552}
-  torso: {fileID: 1865620211}
-  head: {fileID: 1363463323}
-  armFront: {fileID: 472690233}
-  armBack: {fileID: 867470785}
-  legFront: {fileID: 948190919}
-  legBack: {fileID: 1733360721}
+  visual: {fileID: 0}
+  torso: {fileID: 0}
+  head: {fileID: 0}
+  armFront: {fileID: 0}
+  armBack: {fileID: 0}
+  legFront: {fileID: 0}
+  legBack: {fileID: 0}
   collapseOnDeath: 1
   maxHealth: 100
   invincibilityTime: 0.5
@@ -5430,9 +5430,9 @@ MonoBehaviour:
   heartSize: 64
   heartSpacing: 8
   heartsOffset: {x: 20, y: -20}
-  fullHeart: {fileID: -2015356409, guid: 14c64b7e02f15a84589363414e9f04f2, type: 3}
-  halfHeart: {fileID: -1993277812, guid: 14c64b7e02f15a84589363414e9f04f2, type: 3}
-  emptyHeart: {fileID: -1013644413, guid: 14c64b7e02f15a84589363414e9f04f2, type: 3}
+  fullHeart: {fileID: 7928004021640426736, guid: 2ba7f8f26d5afa04bb60301488b15452, type: 3}
+  halfHeart: {fileID: -5604303487715832123, guid: 2ba7f8f26d5afa04bb60301488b15452, type: 3}
+  emptyHeart: {fileID: 2989497437838501577, guid: 2ba7f8f26d5afa04bb60301488b15452, type: 3}
   blinkDuration: 0.6
   blinkInterval: 0.08
   heartShakeDuration: 0.35
@@ -12429,14 +12429,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.22}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.45490196}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+  m_Sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -13613,14 +13613,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.22}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.45490196}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+  m_Sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -20114,14 +20114,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.22}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.45490196}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 594313263, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+  m_Sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -22411,7 +22411,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemedGraphic
   slot: 55
   alphaMultiplier: 1
-  themeOverride: {fileID: 0}
+  themeOverride: {fileID: 11400000, guid: f5685181c87efab4e9da2c2013b9ad4a, type: 2}
 --- !u!114 &2139541008
 MonoBehaviour:
   m_ObjectHideFlags: 0
