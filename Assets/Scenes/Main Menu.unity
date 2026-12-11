@@ -16313,7 +16313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RUN FOR YOUR DOOM
+  m_text: RUN FROM YOUR DOOM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: a3c38e4f24a85984798d197c709b35ad, type: 2}
