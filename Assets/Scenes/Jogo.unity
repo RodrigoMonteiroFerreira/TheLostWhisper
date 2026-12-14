@@ -796,15 +796,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5004750035638632644, guid: aab9f6813aec45e4f83efe20b4782498, type: 3}
+  m_Sprite: {fileID: -964824239653993824, guid: b6628db9213c4ff4fadff8b8164b0e1d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.19, y: 0.62}
+  m_Size: {x: 1.28, y: 1.28}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!70 &63851597
@@ -1764,9 +1764,9 @@ GameObject:
   - component: {fileID: 143472335}
   - component: {fileID: 143472334}
   - component: {fileID: 143472336}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6022,7 +6022,7 @@ GameObject:
   - component: {fileID: 659570886}
   m_Layer: 6
   m_Name: Wall_E
-  m_TagString: Untagged
+  m_TagString: Pedra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7520,7 +7520,7 @@ GameObject:
   - component: {fileID: 876408967}
   m_Layer: 6
   m_Name: Floor_F
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8984,7 +8984,7 @@ GameObject:
   - component: {fileID: 1020079406}
   - component: {fileID: 1020079408}
   - component: {fileID: 1020079407}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10081,7 +10081,7 @@ GameObject:
   - component: {fileID: 1098397844}
   m_Layer: 6
   m_Name: Floor_G
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13016,7 +13016,7 @@ GameObject:
   - component: {fileID: 1423807248}
   m_Layer: 6
   m_Name: Floor_B
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14667,7 +14667,7 @@ GameObject:
   - component: {fileID: 1550410292}
   m_Layer: 6
   m_Name: Step_D
-  m_TagString: Untagged
+  m_TagString: Pedra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15005,7 +15005,7 @@ GameObject:
   - component: {fileID: 1569285140}
   m_Layer: 6
   m_Name: Floor_A
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15638,7 +15638,9 @@ GameObject:
   - component: {fileID: 1686273937}
   - component: {fileID: 1686273939}
   - component: {fileID: 1686273938}
+  - component: {fileID: 1686273942}
   - component: {fileID: 1686273940}
+  - component: {fileID: 1686273943}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -15855,6 +15857,130 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpeedTiers
   set: {fileID: 11400000, guid: d305ac35ed98b3c43bfc1bfddad4d937, type: 2}
   trail: {fileID: 1574709368}
+--- !u!114 &1686273942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686273932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff3fc0bcf3a46343a8efca4c63a2de3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioCharacter
+  fonte: {fileID: 1686273943}
+  passosTerra:
+  - {fileID: 8300000, guid: fcdd11d361585174991a9de4ae676417, type: 3}
+  - {fileID: 8300000, guid: fcdd11d361585174991a9de4ae676417, type: 3}
+  passosPedra:
+  - {fileID: 8300000, guid: 84d5b3e149d61114481f159d57d134eb, type: 3}
+  - {fileID: 8300000, guid: 84d5b3e149d61114481f159d57d134eb, type: 3}
+  intervaloPassos: 0.4
+  somSalto: {fileID: 8300000, guid: c0afc9e4201842f40804bbe755244989, type: 3}
+  aterragemTerra: {fileID: 0}
+  aterragemPedra: {fileID: 0}
+  distanciaChao: 1
+  camadaChao:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!82 &1686273943
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686273932}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1690705012
 GameObject:
   m_ObjectHideFlags: 0
@@ -15961,7 +16087,7 @@ GameObject:
   - component: {fileID: 1715538918}
   m_Layer: 6
   m_Name: Floor_C
-  m_TagString: Untagged
+  m_TagString: Terra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
